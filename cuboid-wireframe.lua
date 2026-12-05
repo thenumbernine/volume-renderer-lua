@@ -7,9 +7,9 @@ local GLSceneObject = require 'gl.sceneobject'
 
 
 local cornerbits = function(i)
-	return bit.band(i,1),
-		bit.band(bit.rshift(i,1),1),
-		bit.band(bit.rshift(i,2),1)
+	return i & 1,
+		(i >> 1) & 1,
+		(i >> 2) & 1
 end
 
 
@@ -28,7 +28,7 @@ function CuboidWireframe:init(args)
 	local indexes = table()
 	for i=0,7 do
 		for j=0,2 do
-			local k = bit.bxor(i, bit.lshift(1, j))
+			local k = i ~ (1 << j)
 			if k > i then
 				indexes:insert(i)
 				indexes:insert(k)

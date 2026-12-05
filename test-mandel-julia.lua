@@ -299,7 +299,7 @@ print('flushValueGPUToCPU')
 end
 
 function App:update()
-	gl.glClear(bit.bor(gl.GL_COLOR_BUFFER_BIT, gl.GL_DEPTH_BUFFER_BIT))
+	gl.glClear(gl.GL_COLOR_BUFFER_BIT | gl.GL_DEPTH_BUFFER_BIT)
 
 	-- see if we should update our valueRange
 	if self.autoUpdateValueRange 	-- user requests update
